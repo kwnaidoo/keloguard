@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KeloGuard")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d6014997552c10560eda9518eab80a758cd7a3d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e1a516ff27dda0672108506136e76d9457f34d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("KeloGuard")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KeloGuard")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
