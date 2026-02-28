@@ -1,0 +1,9 @@
+C:\Users\Kevin\Documents\Binaries\UbuntuShield.exe
+C:\Users\Kevin\Documents\Binaries\images\logo-24x24.png
+C:\Users\Kevin\Documents\Binaries\images\logo-250x250.png
+C:\Users\Kevin\Documents\Binaries\images\logo-500x500.png
+C:\Users\Kevin\Documents\Binaries\images\logo.ico
+C:\Users\Kevin\Documents\Binaries\UbuntuShield.dll
+C:\Users\Kevin\Documents\Binaries\UbuntuShield.deps.json
+C:\Users\Kevin\Documents\Binaries\UbuntuShield.runtimeconfig.json
+C:\Users\Kevin\Documents\Binaries\UbuntuShield.pdb

@@ -1,0 +1,14 @@
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\bin\Debug\net10.0\YouTubeVideoBlocker.exe
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\bin\Debug\net10.0\YouTubeVideoBlocker.deps.json
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\bin\Debug\net10.0\YouTubeVideoBlocker.runtimeconfig.json
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\bin\Debug\net10.0\YouTubeVideoBlocker.dll
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\bin\Debug\net10.0\YouTubeVideoBlocker.pdb
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.AssemblyInfoInputs.cache
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.AssemblyInfo.cs
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.csproj.CoreCompileInputs.cache
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.dll
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\refint\YouTubeVideoBlocker.dll
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.pdb
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\YouTubeVideoBlocker.genruntimeconfig.cache
+C:\Users\Kevin\source\repos\YouTubeVideoBlocker\YouTubeVideoBlocker\obj\Debug\net10.0\ref\YouTubeVideoBlocker.dll
