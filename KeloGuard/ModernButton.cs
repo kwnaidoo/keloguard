@@ -1,12 +1,10 @@
 using System.Drawing.Drawing2D;
 
 namespace KeloGuard;
-
-// Modern button with rounded corners and hover effects
 public class ModernButton : Button
 {
     private bool isHovered = false;
-    private Color baseColor = Color.FromArgb(0, 120, 212); // Windows 10/11 blue
+    private Color baseColor = Color.FromArgb(0, 120, 212);
     private Color hoverColor = Color.FromArgb(0, 103, 192);
     private Color textColor = Color.White;
     private int cornerRadius = 6;
@@ -89,13 +87,11 @@ public class ModernButton : Button
     }
 }
 
-// Flat secondary button
 public class SecondaryButton : ModernButton
 {
     public SecondaryButton() : base(false) { }
 }
 
-// Primary accent button
 public class PrimaryButton : ModernButton
 {
     public PrimaryButton() : base(true) { }

@@ -4,22 +4,36 @@ namespace KeloGuard;
 
 public partial class AboutForm : Form
 {
-    private readonly Icon? appIcon;
+    private readonly Icon appIcon;
 
-    public AboutForm(Icon? appIcon)
+    public AboutForm(Icon appIcon)
     {
         this.appIcon = appIcon;
         InitializeComponent();
 
-        if (appIcon != null)
+        Icon = appIcon;
+        iconBox.Image = LoadLogoImage();
+    }
+
+    private Image LoadLogoImage()
+    {
+        try
         {
-            Icon = appIcon;
-            iconBox.Image = appIcon.ToBitmap();
+            if (File.Exists("images/logo-250x250.png"))
+                return Image.FromFile("images/logo-250x250.png");
         }
+        catch { }
+
+        return appIcon.ToBitmap();
     }
 
     private void linkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
     {
         Process.Start(new ProcessStartInfo("https://kevincoder.co.za") { UseShellExecute = true });
+    }
+
+    private void descLabel_Click(object sender, EventArgs e)
+    {
+
     }
 }

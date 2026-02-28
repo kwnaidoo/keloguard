@@ -20,7 +20,7 @@ namespace KeloGuard
             this.iconBox = new System.Windows.Forms.PictureBox();
             this.messageLabel = new System.Windows.Forms.Label();
             this.passwordTextBox = new System.Windows.Forms.TextBox();
-            this.okBtn = new KeloGuard.PrimaryButton();
+            this.okBtn = new System.Windows.Forms.Button();
             this.headerPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.iconBox)).BeginInit();
             this.SuspendLayout();
@@ -80,9 +80,10 @@ namespace KeloGuard
             this.okBtn.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.okBtn.Location = new System.Drawing.Point(305, 180);
             this.okBtn.Name = "okBtn";
-            this.okBtn.Size = new System.Drawing.Size(105, 40);
+            this.okBtn.Size = new System.Drawing.Size(105, 30);
             this.okBtn.TabIndex = 3;
             this.okBtn.Text = "OK";
+            this.okBtn.UseVisualStyleBackColor = true;
             this.okBtn.Click += new System.EventHandler(this.okBtn_Click);
             //
             // PasswordPromptForm
@@ -114,6 +115,6 @@ namespace KeloGuard
         private System.Windows.Forms.PictureBox iconBox;
         private System.Windows.Forms.Label messageLabel;
         private System.Windows.Forms.TextBox passwordTextBox;
-        private KeloGuard.PrimaryButton okBtn;
+        private System.Windows.Forms.Button okBtn;
     }
 }

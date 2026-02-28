@@ -17,94 +17,91 @@ namespace KeloGuard
         {
             components = new System.ComponentModel.Container();
             statusLabel = new Label();
-            exitBtn = new PrimaryButton();
-            exitAndDisableBtn = new SecondaryButton();
-            aboutBtn = new SecondaryButton();
-            closeBtn = new SecondaryButton();
-            exitToolTip = new ToolTip(components);
-            disableToolTip = new ToolTip(components);
+            viewLogBtn = new Button();
+            changePasswordBtn = new Button();
+            stopProtectionBtn = new Button();
+            aboutBtn = new Button();
+            closeBtn = new Button();
             SuspendLayout();
             // 
             // statusLabel
-            // 
+            //
             statusLabel.Font = new Font("Segoe UI", 10F);
             statusLabel.ForeColor = Color.FromArgb(80, 80, 80);
-            statusLabel.Location = new Point(64, 123);
+            statusLabel.Location = new Point(64, 60);
             statusLabel.Margin = new Padding(6, 0, 6, 0);
             statusLabel.Name = "statusLabel";
-            statusLabel.Size = new Size(836, 123);
+            statusLabel.Size = new Size(836, 80);
             statusLabel.TabIndex = 0;
             statusLabel.Text = "KeloGuard is actively protecting your system";
             statusLabel.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // exitBtn
-            // 
-            exitBtn.BackColor = Color.Transparent;
-            exitBtn.FlatStyle = FlatStyle.Flat;
-            exitBtn.Font = new Font("Segoe UI", 9.5F);
-            exitBtn.Location = new Point(64, 358);
-            exitBtn.Margin = new Padding(6, 7, 6, 7);
-            exitBtn.Name = "exitBtn";
-            exitBtn.Size = new Size(836, 109);
-            exitBtn.TabIndex = 1;
-            exitBtn.Text = "Exit App";
-            exitToolTip.SetToolTip(exitBtn, "Close the app (protection remains active)");
-            exitBtn.UseVisualStyleBackColor = false;
-            exitBtn.Click += exitBtn_Click;
-            // 
-            // exitAndDisableBtn
-            // 
-            exitAndDisableBtn.BackColor = Color.Transparent;
-            exitAndDisableBtn.FlatStyle = FlatStyle.Flat;
-            exitAndDisableBtn.Font = new Font("Segoe UI", 9.5F);
-            exitAndDisableBtn.Location = new Point(64, 491);
-            exitAndDisableBtn.Margin = new Padding(6, 7, 6, 7);
-            exitAndDisableBtn.Name = "exitAndDisableBtn";
-            exitAndDisableBtn.Size = new Size(836, 109);
-            exitAndDisableBtn.TabIndex = 2;
-            exitAndDisableBtn.Text = "Exit App and Disable";
-            disableToolTip.SetToolTip(exitAndDisableBtn, "Close and remove website blocks");
-            exitAndDisableBtn.UseVisualStyleBackColor = false;
-            exitAndDisableBtn.Click += exitAndDisableBtn_Click;
-            // 
+            //
+            // viewLogBtn
+            //
+            viewLogBtn.Location = new Point(64, 170);
+            viewLogBtn.Margin = new Padding(6, 7, 6, 7);
+            viewLogBtn.Name = "viewLogBtn";
+            viewLogBtn.Size = new Size(836, 50);
+            viewLogBtn.TabIndex = 1;
+            viewLogBtn.Text = "View Block Log";
+            viewLogBtn.UseVisualStyleBackColor = true;
+            viewLogBtn.Click += viewLogBtn_Click;
+            //
+            // changePasswordBtn
+            //
+            changePasswordBtn.Location = new Point(64, 240);
+            changePasswordBtn.Margin = new Padding(6, 7, 6, 7);
+            changePasswordBtn.Name = "changePasswordBtn";
+            changePasswordBtn.Size = new Size(836, 50);
+            changePasswordBtn.TabIndex = 2;
+            changePasswordBtn.Text = "Change Password";
+            changePasswordBtn.UseVisualStyleBackColor = true;
+            changePasswordBtn.Click += changePasswordBtn_Click;
+            //
+            // stopProtectionBtn
+            //
+            stopProtectionBtn.Location = new Point(64, 310);
+            stopProtectionBtn.Margin = new Padding(6, 7, 6, 7);
+            stopProtectionBtn.Name = "stopProtectionBtn";
+            stopProtectionBtn.Size = new Size(836, 50);
+            stopProtectionBtn.TabIndex = 3;
+            stopProtectionBtn.Text = "Stop Protection and Exit";
+            stopProtectionBtn.UseVisualStyleBackColor = true;
+            stopProtectionBtn.Click += stopProtectionBtn_Click;
+            //
             // aboutBtn
-            // 
-            aboutBtn.BackColor = Color.Transparent;
-            aboutBtn.FlatStyle = FlatStyle.Flat;
-            aboutBtn.Font = new Font("Segoe UI", 9.5F);
-            aboutBtn.Location = new Point(64, 649);
+            //
+            aboutBtn.Location = new Point(64, 380);
             aboutBtn.Margin = new Padding(6, 7, 6, 7);
             aboutBtn.Name = "aboutBtn";
-            aboutBtn.Size = new Size(396, 104);
-            aboutBtn.TabIndex = 3;
+            aboutBtn.Size = new Size(396, 50);
+            aboutBtn.TabIndex = 4;
             aboutBtn.Text = "About";
-            aboutBtn.UseVisualStyleBackColor = false;
+            aboutBtn.UseVisualStyleBackColor = true;
             aboutBtn.Click += aboutBtn_Click;
-            // 
+            //
             // closeBtn
-            // 
-            closeBtn.BackColor = Color.Transparent;
-            closeBtn.FlatStyle = FlatStyle.Flat;
-            closeBtn.Font = new Font("Segoe UI", 9.5F);
-            closeBtn.Location = new Point(504, 649);
+            //
+            closeBtn.Location = new Point(504, 380);
             closeBtn.Margin = new Padding(6, 7, 6, 7);
             closeBtn.Name = "closeBtn";
-            closeBtn.Size = new Size(396, 104);
-            closeBtn.TabIndex = 4;
+            closeBtn.Size = new Size(396, 50);
+            closeBtn.TabIndex = 5;
             closeBtn.Text = "Close";
-            closeBtn.UseVisualStyleBackColor = false;
+            closeBtn.UseVisualStyleBackColor = true;
             closeBtn.Click += closeBtn_Click;
             // 
             // ControlPanelForm
-            // 
+            //
             AutoScaleDimensions = new SizeF(15F, 37F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(951, 841);
+            ClientSize = new Size(951, 480);
             Controls.Add(closeBtn);
             Controls.Add(aboutBtn);
-            Controls.Add(exitAndDisableBtn);
-            Controls.Add(exitBtn);
+            Controls.Add(stopProtectionBtn);
+            Controls.Add(changePasswordBtn);
+            Controls.Add(viewLogBtn);
             Controls.Add(statusLabel);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             Margin = new Padding(6, 7, 6, 7);
@@ -119,11 +116,10 @@ namespace KeloGuard
         }
 
         private System.Windows.Forms.Label statusLabel;
-        private KeloGuard.PrimaryButton exitBtn;
-        private KeloGuard.SecondaryButton exitAndDisableBtn;
-        private KeloGuard.SecondaryButton aboutBtn;
-        private KeloGuard.SecondaryButton closeBtn;
-        private System.Windows.Forms.ToolTip exitToolTip;
-        private System.Windows.Forms.ToolTip disableToolTip;
+        private Button viewLogBtn;
+        private Button changePasswordBtn;
+        private Button stopProtectionBtn;
+        private Button aboutBtn;
+        private Button closeBtn;
     }
 }

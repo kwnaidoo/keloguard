@@ -1,0 +1,31 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+
+namespace KeloGuard;
+
+public static class TrayContextMenu
+{
+    public static ContextMenuStrip Create(
+        NotifyIcon tray,
+        DatabaseService db,
+        Action unblockUrlsInHosts,
+        Icon appIcon)
+    {
+        var contextMenu = new ContextMenuStrip();
+
+        contextMenu.Items.Add("Open Control Panel", null, (s, e) =>
+        {
+            var controlPanel = new ControlPanelForm(tray, db, unblockUrlsInHosts, appIcon);
+            controlPanel.ShowDialog();
+        });
+
+        contextMenu.Items.Add("About KeloGuard", null, (s, e) =>
+        {
+            var aboutForm = new AboutForm(appIcon);
+            aboutForm.ShowDialog();
+        });
+
+        return contextMenu;
+    }
+}

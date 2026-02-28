@@ -41,6 +41,15 @@ public class DatabaseService
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
                 Url TEXT NOT NULL UNIQUE
             );
+
+            CREATE TABLE IF NOT EXISTS ViolationLogs (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Timestamp TEXT NOT NULL,
+                TriggerType TEXT NOT NULL,
+                TriggerValue TEXT NOT NULL,
+                BrowserName TEXT,
+                WindowTitle TEXT
+            );
         ";
         command.ExecuteNonQuery();
     }
@@ -247,4 +256,74 @@ public class DatabaseService
         foreach (var url in defaultUrls)
             AddBlockedUrl(url);
     }
+
+    public void LogViolation(string triggerType, string triggerValue, string? browserName = null, string? windowTitle = null)
+    {
+        using var connection = new SqliteConnection($"Data Source={dbPath}");
+        connection.Open();
+
+        var command = connection.CreateCommand();
+        command.CommandText = @"
+            INSERT INTO ViolationLogs (Timestamp, TriggerType, TriggerValue, BrowserName, WindowTitle)
+            VALUES (@timestamp, @triggerType, @triggerValue, @browserName, @windowTitle)
+        ";
+        command.Parameters.AddWithValue("@timestamp", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        command.Parameters.AddWithValue("@triggerType", triggerType);
+        command.Parameters.AddWithValue("@triggerValue", triggerValue);
+        command.Parameters.AddWithValue("@browserName", browserName ?? "");
+        command.Parameters.AddWithValue("@windowTitle", windowTitle ?? "");
+        command.ExecuteNonQuery();
+    }
+
+    public List<ViolationLog> GetViolationLogs(int limit = 1000)
+    {
+        var logs = new List<ViolationLog>();
+        using var connection = new SqliteConnection($"Data Source={dbPath}");
+        connection.Open();
+
+        var command = connection.CreateCommand();
+        command.CommandText = @"
+            SELECT Id, Timestamp, TriggerType, TriggerValue, BrowserName, WindowTitle
+            FROM ViolationLogs
+            ORDER BY Id DESC
+            LIMIT @limit
+        ";
+        command.Parameters.AddWithValue("@limit", limit);
+
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            logs.Add(new ViolationLog
+            {
+                Id = reader.GetInt32(0),
+                Timestamp = reader.GetString(1),
+                TriggerType = reader.GetString(2),
+                TriggerValue = reader.GetString(3),
+                BrowserName = reader.IsDBNull(4) ? "" : reader.GetString(4),
+                WindowTitle = reader.IsDBNull(5) ? "" : reader.GetString(5)
+            });
+        }
+
+        return logs;
+    }
+
+    public void ClearViolationLogs()
+    {
+        using var connection = new SqliteConnection($"Data Source={dbPath}");
+        connection.Open();
+
+        var command = connection.CreateCommand();
+        command.CommandText = "DELETE FROM ViolationLogs";
+        command.ExecuteNonQuery();
+    }
+}
+
+public class ViolationLog
+{
+    public int Id { get; set; }
+    public string Timestamp { get; set; } = "";
+    public string TriggerType { get; set; } = "";
+    public string TriggerValue { get; set; } = "";
+    public string BrowserName { get; set; } = "";
+    public string WindowTitle { get; set; } = "";
 }

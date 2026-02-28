@@ -5,9 +5,9 @@ public partial class ControlPanelForm : Form
     private readonly NotifyIcon tray;
     private readonly DatabaseService database;
     private readonly Action unblockUrlsAction;
-    private readonly Icon? appIcon;
+    private readonly Icon appIcon;
 
-    public ControlPanelForm(NotifyIcon tray, DatabaseService database, Action unblockUrlsAction, Icon? appIcon)
+    public ControlPanelForm(NotifyIcon tray, DatabaseService database, Action unblockUrlsAction, Icon appIcon)
     {
         this.tray = tray;
         this.database = database;
@@ -16,27 +16,38 @@ public partial class ControlPanelForm : Form
 
         InitializeComponent();
 
-        if (appIcon != null) Icon = appIcon;
+        Icon = appIcon;
     }
 
-    private void exitBtn_Click(object sender, EventArgs e)
+    private void viewLogBtn_Click(object sender, EventArgs e)
     {
-        var promptForm = new PasswordPromptForm("Enter password to exit:", appIcon);
-        if (promptForm.ShowDialog() == DialogResult.OK && database.VerifyPassword(promptForm.EnteredPassword))
-        {
-            tray.Visible = false;
-            Application.Exit();
-        }
+        var logForm = new ViolationLogForm(database, appIcon);
+        logForm.ShowDialog();
     }
 
-    private void exitAndDisableBtn_Click(object sender, EventArgs e)
+    private void changePasswordBtn_Click(object sender, EventArgs e)
     {
-        var promptForm = new PasswordPromptForm("Enter password to exit and disable protection:", appIcon);
+        var changePasswordForm = new ChangePasswordForm(database, appIcon);
+        changePasswordForm.ShowDialog();
+    }
+
+    private void stopProtectionBtn_Click(object sender, EventArgs e)
+    {
+        var promptForm = new PasswordPromptForm("Enter password to stop protection and exit:", appIcon);
         if (promptForm.ShowDialog() == DialogResult.OK && database.VerifyPassword(promptForm.EnteredPassword))
         {
-            unblockUrlsAction();
-            tray.Visible = false;
-            Application.Exit();
+            var confirmResult = MessageBox.Show(
+                "Are you sure you want to stop protection and exit?\n\nThis will remove all website blocks and close the application.",
+                "KeloGuard - Confirm",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirmResult == DialogResult.Yes)
+            {
+                unblockUrlsAction();
+                tray.Visible = false;
+                Application.Exit();
+            }
         }
     }
 

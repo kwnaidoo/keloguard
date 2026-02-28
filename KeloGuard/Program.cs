@@ -3,19 +3,19 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using KeloGuard;
 
-// Enable high DPI support for proper scaling on multiple displays
 Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 Application.EnableVisualStyles();
 Application.SetCompatibleTextRenderingDefault(false);
 
-// Initialize database
+
 Config.InitializeDatabase();
 var db = Config.GetDatabase();
 
-// Check if this is first-time setup
+var appIcon = LoadIcon();
+
 if (!db.HasPassword())
 {
-    var setupForm = new PasswordSetupForm(null);
+    var setupForm = new PasswordSetupForm(appIcon);
     if (setupForm.ShowDialog() != DialogResult.OK)
     {
         MessageBox.Show(
@@ -36,20 +36,66 @@ if (!db.HasPassword())
         MessageBoxIcon.Information);
 }
 
-[DllImport("user32.dll")] static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
-const uint WM_CLOSE = 0x0010;
+[DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hWnd);
+[DllImport("user32.dll")] static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
 
-bool CheckIfBannedKeyword(string text)
+const byte VK_CONTROL = 0x11;
+const byte VK_W = 0x57;
+const uint KEYEVENTF_KEYUP = 0x0002;
+
+bool CheckIfBannedKeyword(string text, out string? matchedKeyword)
 {
+    matchedKeyword = null;
     if (string.IsNullOrEmpty(text)) return false;
     var lower = text.ToLower();
-    return Config.BlockedTerms.Any(term => lower.Contains(term));
+
+    foreach (var term in Config.BlockedTerms)
+    {
+        if (lower.Contains(term))
+        {
+            matchedKeyword = term;
+            return true;
+        }
+    }
+
+    return false;
 }
 
-void BlockContent(IntPtr windowHandle)
+bool CheckIfBlockedUrl(string text, out string? matchedUrl)
+{
+    matchedUrl = null;
+    if (string.IsNullOrEmpty(text)) return false;
+    var lower = text.ToLower();
+
+    foreach (var url in Config.BlockedUrls)
+    {
+        if (lower.Contains(url))
+        {
+            matchedUrl = url;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void BlockContent(IntPtr windowHandle, string browserName, string windowTitle, string triggerType, string triggerValue)
 {
     if (windowHandle != IntPtr.Zero)
-        PostMessage(windowHandle, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+    {
+        // Log the violation
+        db.LogViolation(triggerType, triggerValue, browserName, windowTitle);
+
+        // Bring window to foreground
+        SetForegroundWindow(windowHandle);
+        Thread.Sleep(100); // Brief delay to ensure window is focused
+
+        // Send Ctrl+W to close the active tab
+        keybd_event(VK_CONTROL, 0, 0, UIntPtr.Zero); // Press Ctrl
+        keybd_event(VK_W, 0, 0, UIntPtr.Zero); // Press W
+        keybd_event(VK_W, 0, KEYEVENTF_KEYUP, UIntPtr.Zero); // Release W
+        keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, UIntPtr.Zero); // Release Ctrl
+    }
 }
 
 bool IsAdministrator()
@@ -86,17 +132,10 @@ void BlockUrlsInHosts()
 {
     if (!IsAdministrator())
     {
-        var result = MessageBox.Show(
-            "KeloGuard needs administrator privileges to block harmful websites.\n\nClick OK to grant permission.",
-            "KeloGuard - Permission Required",
-            MessageBoxButtons.OKCancel,
-            MessageBoxIcon.Warning);
-
-        if (result == DialogResult.OK)
-        {
+   
             RunAsAdmin("/block");
             Application.Exit();
-        }
+        
         return;
     }
 
@@ -137,18 +176,30 @@ void UnblockUrlsInHosts()
     catch { }
 }
 
-Icon? LoadIcon()
+Icon LoadIcon()
 {
     try
     {
         if (File.Exists("images/logo.ico"))
             return new Icon("images/logo.ico");
-        return null;
     }
-    catch { return null; }
+    catch { }
+
+    return SystemIcons.Shield;
 }
 
-// Handle command-line arguments for elevated operations
+Image LoadLogoImage()
+{
+    try
+    {
+        if (File.Exists("images/logo-250x250.png"))
+            return Image.FromFile("images/logo-250x250.png");
+    }
+    catch { }
+
+    return SystemIcons.Shield.ToBitmap();
+}
+
 var cmdArgs = Environment.GetCommandLineArgs();
 if (cmdArgs.Length > 1)
 {
@@ -166,7 +217,6 @@ if (cmdArgs.Length > 1)
         }
         catch { }
 
-        // Restart the main app without elevation
         Process.Start(new ProcessStartInfo
         {
             FileName = Environment.ProcessPath ?? Application.ExecutablePath,
@@ -191,51 +241,15 @@ if (cmdArgs.Length > 1)
 
 BlockUrlsInHosts();
 
-var appIcon = LoadIcon();
-var trayIcon = appIcon ?? SystemIcons.Shield;
 var tray = new NotifyIcon
 {
-    Icon = trayIcon,
+    Icon = appIcon,
     Visible = true,
     Text = "KeloGuard - Active Protection"
 };
 
-// Create context menu for right-click
-var contextMenu = new ContextMenuStrip();
-contextMenu.Items.Add("Open Control Panel", null, (s, e) =>
-{
-    var controlPanel = new ControlPanelForm(tray, db, UnblockUrlsInHosts, appIcon);
-    controlPanel.ShowDialog();
-});
-contextMenu.Items.Add("About KeloGuard", null, (s, e) =>
-{
-    var aboutForm = new AboutForm(appIcon);
-    aboutForm.ShowDialog();
-});
-contextMenu.Items.Add(new ToolStripSeparator());
-contextMenu.Items.Add("Exit (Protection Remains)", null, (s, e) =>
-{
-    var promptForm = new PasswordPromptForm("Enter password to exit:", appIcon);
-    if (promptForm.ShowDialog() == DialogResult.OK && db.VerifyPassword(promptForm.EnteredPassword))
-    {
-        tray.Visible = false;
-        Application.Exit();
-    }
-});
-contextMenu.Items.Add("Exit and Disable Protection", null, (s, e) =>
-{
-    var promptForm = new PasswordPromptForm("Enter password to exit and disable protection:", appIcon);
-    if (promptForm.ShowDialog() == DialogResult.OK && db.VerifyPassword(promptForm.EnteredPassword))
-    {
-        UnblockUrlsInHosts();
-        tray.Visible = false;
-        Application.Exit();
-    }
-});
+tray.ContextMenuStrip = TrayContextMenu.Create(tray, db, UnblockUrlsInHosts, appIcon);
 
-tray.ContextMenuStrip = contextMenu;
-
-// Left-click or double-click opens control panel
 tray.Click += (s, e) =>
 {
     if (e is MouseEventArgs me && me.Button == MouseButtons.Left)
@@ -273,8 +287,19 @@ timer.Tick += (s, e) =>
             if (!Config.Browsers.Any(b => procName.Contains(b))) continue;
 
             var title = proc.MainWindowTitle;
-            if (CheckIfBannedKeyword(title))
-                BlockContent(proc.MainWindowHandle);
+
+            // Check for blocked keywords
+            if (CheckIfBannedKeyword(title, out string? matchedKeyword))
+            {
+                if (matchedKeyword != null)
+                    BlockContent(proc.MainWindowHandle, proc.ProcessName, title, "Keyword", matchedKeyword);
+            }
+            // Check for blocked URLs
+            else if (CheckIfBlockedUrl(title, out string? matchedUrl))
+            {
+                if (matchedUrl != null)
+                    BlockContent(proc.MainWindowHandle, proc.ProcessName, title, "URL", matchedUrl);
+            }
         }
         catch { }
     }
